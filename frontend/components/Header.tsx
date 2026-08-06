@@ -1,0 +1,3 @@
+'use client';
+import Link from 'next/link'; import {useCart} from './CartProvider';
+export default function Header(){const {count}=useCart();return <header className="header"><Link className="logo" href="/">HALO<span>SHOP</span></Link><nav><Link href="/">상품</Link><Link href="/orders">주문조회</Link><Link className="cart-link" href="/cart">장바구니 <b>{count}</b></Link></nav></header>}

@@ -1,0 +1,3 @@
+'use client';
+import {FormEvent,useState} from 'react';import {useRouter} from 'next/navigation';
+export default function Lookup(){const router=useRouter();const [number,setNumber]=useState('');const submit=(e:FormEvent)=>{e.preventDefault();if(number.trim())router.push(`/orders/${number.trim().toUpperCase()}`)};return <section className="narrow"><p className="eyebrow">ORDER LOOKUP</p><h1>주문 조회</h1><form className="lookup" onSubmit={submit}><label>주문번호<input value={number} onChange={e=>setNumber(e.target.value)} placeholder="HALO-XXXXXXXX" required/></label><button className="primary">조회하기</button></form></section>}
