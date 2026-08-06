@@ -10,3 +10,4 @@ export const getProducts=(search='',category='')=>request<Product[]>(`/products?
 export const getProduct=(id:string)=>request<Product>(`/products/${id}`);
 export const createOrder=(body:object)=>request<Order>('/orders',{method:'POST',body:JSON.stringify(body)});
 export const getOrder=(number:string)=>request<Order>(`/orders/${encodeURIComponent(number)}`);
+export const signup=(body:{name:string;email:string;password:string})=>request<{id:number;name:string;email:string;createdAt:string}>('/members/signup',{method:'POST',body:JSON.stringify(body)});

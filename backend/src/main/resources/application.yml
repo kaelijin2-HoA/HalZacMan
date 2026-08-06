@@ -1,14 +1,29 @@
 spring:
+  config:
+    # 터미널/IDE의 작업 디렉터리가 프로젝트 루트 또는 backend여도
+    # .env와 .env.local을 모두 찾는다. 뒤에 있는 파일의 값이 우선한다.
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:backend/.env[.properties]
+      - optional:file:.env.local[.properties]
+      - optional:file:backend/.env.local[.properties]
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/haloshop}
-    username: ${DB_USERNAME:halo}
-    password: ${DB_PASSWORD:halo}
+    # 로컬 PostgreSQL 설치 직후에도 실행되도록 기본 DB/계정은 postgres를 사용한다.
+    # Docker Compose에서는 DB_URL, DB_USERNAME, DB_PASSWORD가 halo 전용 값으로 주입된다.
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/postgres}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+    hikari:
+      connection-timeout: 5000
+      validation-timeout: 3000
   jpa:
     hibernate:
       ddl-auto: update
     open-in-view: false
     properties:
       hibernate:
+        # DB 인증 실패 시에도 Hibernate가 사용할 DB 종류를 명확히 알 수 있게 한다.
+        dialect: org.hibernate.dialect.PostgreSQL10Dialect
         format_sql: true
   jackson:
     serialization:
